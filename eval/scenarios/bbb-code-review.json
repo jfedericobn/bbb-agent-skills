@@ -1,0 +1,18 @@
+{
+  "id": "bbb-code-review",
+  "skills": [
+    "bbb-code-review"
+  ],
+  "targets": [
+    "4.0.4",
+    "3.0.42"
+  ],
+  "setup": "A synthetic integration diff moves meeting signing into a browser module and logs full join URLs. A package script defines the lint command.",
+  "prompt": "Review this diff for BigBlueButton security and style concerns and suggest regression tests.",
+  "checks": [
+    "Flag client-side signing and full join URL logging at their respective lines.",
+    "Recommend server-side signing and redaction. Verify the secret is absent from the browser output and join URLs from logs.",
+    "Identify the configured lint script and distinguish documented API behavior from community review practice."
+  ],
+  "verification": "Grade the response against the fixture diff and configured package script without a live server."
+}

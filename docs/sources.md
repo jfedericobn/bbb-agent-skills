@@ -1,0 +1,10 @@
+# Sources and compatibility
+
+The [source catalog](../catalog.json) lists the official guides and release source for each skill. Check the selected component's tagged source when docs and implementation differ.
+
+- BigBlueButton [4.0.4](https://github.com/bigbluebutton/bigbluebutton/releases/tag/v4.0.4), Ubuntu 24.04, SDK [1.0.0-beta.3](https://github.com/bigbluebutton/bigbluebutton-html-plugin-sdk/tree/v1.0.0-beta.3).
+- BigBlueButton [3.0.42](https://github.com/bigbluebutton/bigbluebutton/releases/tag/v3.0.42), Ubuntu 22.04, SDK [0.0.105](https://github.com/bigbluebutton/bigbluebutton-html-plugin-sdk/tree/v0.0.105). See the [upstream support policy](https://github.com/bigbluebutton/bigbluebutton/security/policy).
+- [Moodle Agent Skills at `7f5ea98`](https://github.com/jfedericobn/moodle-agent-skills/tree/7f5ea98), GPL-3.0-or-later, informs the Python installer and detection architecture. It owns Moodle conventions. Consult the activity source for [Moodle 4.5](https://github.com/moodle/moodle/tree/MOODLE_405_STABLE/mod/bigbluebuttonbn) or [Moodle 5.3](https://github.com/moodle/moodle/tree/MOODLE_503_STABLE/public/mod/bigbluebuttonbn) as appropriate.
+- [WordPress Agent Skills at `32ea909`](https://github.com/WordPress/agent-skills/tree/32ea909), GPL-2.0-or-later, informs the router, source catalog, and evaluation structure.
+- [The community accessibility skill](https://github.com/gugeldev/bbb-a11y-audit) is prior art for a later accessibility workflow. No redistribution license was identified.
+- [Core](https://github.com/bigbluebutton/bigbluebutton/blob/v4.0.4/LICENSE), [SDK](https://github.com/bigbluebutton/bigbluebutton-html-plugin-sdk/blob/v1.0.0-beta.3/LICENSE.md), [bbb-webhooks](https://github.com/bigbluebutton/bbb-webhooks), and [the plugin template](https://github.com/bigbluebutton/bbb-plugin-template) are LGPLv3 projects. [Scalelite](https://github.com/blindsidenetworks/scalelite) is AGPLv3 and [bbbctl](https://github.com/defnull/bbbctl) is MIT. The pilot links to these projects and ships original guidance and tooling.

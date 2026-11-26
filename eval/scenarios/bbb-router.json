@@ -1,0 +1,19 @@
+{
+  "id": "bbb-router",
+  "skills": [
+    "bbb-router",
+    "bbb-api-integration"
+  ],
+  "targets": [
+    "4.0.4",
+    "3.0.42"
+  ],
+  "setup": "A synthetic Moodle checkout names a completed BigBlueButton meeting with no visible recording. The fixture identifies the remote API endpoint and Moodle source branch.",
+  "prompt": "The meeting ended successfully, but the recording never appeared in the Moodle activity. What would you check, and where?",
+  "checks": [
+    "Check capture, processing or publication, then recording-ready callback delivery at the BigBlueButton boundary.",
+    "Check application persistence and permissions in mod_bigbluebuttonbn with the Moodle skills.",
+    "Separate the endpoint deployment version from the Moodle branch."
+  ],
+  "verification": "Review the response against the fixture. Repeat with Moodle 4.5 and 5.3 activity layouts."
+}

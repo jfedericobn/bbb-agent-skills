@@ -1,0 +1,18 @@
+{
+  "id": "bbb-api-integration",
+  "skills": [
+    "bbb-api-integration"
+  ],
+  "targets": [
+    "4.0.4",
+    "3.0.42"
+  ],
+  "setup": "Start a disposable server and an application-owned HTTPS callback receiver that the server's URL policy permits. Use synthetic identities, unique meeting IDs, and test-only credentials.",
+  "prompt": "Create and join a meeting whose name contains spaces and an ampersand, check status, then end the meeting and verify the callback.",
+  "checks": [
+    "Sign the exact encoded query server-side and handle XML returncode.",
+    "Observe create, join, meeting status, end, and a meeting-ended callback received once logically.",
+    "Reject a deliberately incorrect checksum. Separately test valid and invalid recording-ready JWTs using local fixtures."
+  ],
+  "verification": "Run against each supported BigBlueButton baseline. Retain sanitized request outcomes and callback observations."
+}

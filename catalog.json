@@ -1,0 +1,113 @@
+{
+  "releases": {
+    "4.0.4": {
+      "role": "primary",
+      "sdk": "1.0.0-beta.3"
+    },
+    "3.0.42": {
+      "role": "compatibility",
+      "sdk": "0.0.105"
+    }
+  },
+  "skills": {
+    "bbb-router": {
+      "targets": [
+        "4.0.4",
+        "3.0.42"
+      ],
+      "sources": {
+        "docs": [
+          "https://docs.bigbluebutton.org/development/guide/",
+          "https://docs.bigbluebutton.org/development/recording/",
+          "https://github.com/jfedericobn/moodle-agent-skills/tree/7f5ea98"
+        ],
+        "4.0.4": [
+          "https://github.com/bigbluebutton/bigbluebutton/tree/v4.0.4"
+        ],
+        "3.0.42": [
+          "https://github.com/bigbluebutton/bigbluebutton/tree/v3.0.42"
+        ]
+      },
+      "scenario": "eval/scenarios/bbb-router.json",
+      "requires": [
+        "bbb-project-triage"
+      ]
+    },
+    "bbb-project-triage": {
+      "targets": [
+        "4.0.4",
+        "3.0.42"
+      ],
+      "sources": {
+        "docs": [
+          "https://docs.bigbluebutton.org/development/guide/"
+        ],
+        "4.0.4": [
+          "https://github.com/bigbluebutton/bigbluebutton/blob/v4.0.4/bigbluebutton-html5/package.json"
+        ],
+        "3.0.42": [
+          "https://github.com/bigbluebutton/bigbluebutton/blob/v3.0.42/bigbluebutton-html5/package.json"
+        ]
+      },
+      "scenario": "eval/scenarios/bbb-project-triage.json"
+    },
+    "bbb-api-integration": {
+      "targets": [
+        "4.0.4",
+        "3.0.42"
+      ],
+      "sources": {
+        "docs": [
+          "https://docs.bigbluebutton.org/development/api/",
+          "https://docs.bigbluebutton.org/3.0/development/api/"
+        ],
+        "4.0.4": [
+          "https://github.com/bigbluebutton/bigbluebutton/blob/v4.0.4/record-and-playback/core/scripts/post_publish/post_publish_recording_ready_callback.rb"
+        ],
+        "3.0.42": [
+          "https://github.com/bigbluebutton/bigbluebutton/blob/v3.0.42/record-and-playback/core/scripts/post_publish/post_publish_recording_ready_callback.rb"
+        ]
+      },
+      "scenario": "eval/scenarios/bbb-api-integration.json"
+    },
+    "bbb-client-plugin": {
+      "targets": [
+        "4.0.4",
+        "3.0.42"
+      ],
+      "sources": {
+        "docs": [
+          "https://docs.bigbluebutton.org/plugins/",
+          "https://docs.bigbluebutton.org/3.0/plugins/"
+        ],
+        "4.0.4": [
+          "https://github.com/bigbluebutton/bigbluebutton-html-plugin-sdk/tree/v1.0.0-beta.3/samples/sample-actions-bar-plugin"
+        ],
+        "3.0.42": [
+          "https://github.com/bigbluebutton/bigbluebutton-html-plugin-sdk/tree/v0.0.105/samples/sample-actions-bar-plugin"
+        ]
+      },
+      "scenario": "eval/scenarios/bbb-client-plugin.json"
+    },
+    "bbb-code-review": {
+      "targets": [
+        "4.0.4",
+        "3.0.42"
+      ],
+      "sources": {
+        "docs": [
+          "https://docs.bigbluebutton.org/support/faq/#coding-conventions",
+          "https://docs.bigbluebutton.org/development/api/#api-security-model",
+          "https://github.com/bigbluebutton/bigbluebutton/security/policy"
+        ],
+        "4.0.4": [
+          "https://github.com/bigbluebutton/bigbluebutton/tree/v4.0.4"
+        ],
+        "3.0.42": [
+          "https://github.com/bigbluebutton/bigbluebutton/tree/v3.0.42"
+        ]
+      },
+      "scenario": "eval/scenarios/bbb-code-review.json"
+    }
+  }
+}

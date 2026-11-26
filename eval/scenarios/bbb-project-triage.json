@@ -1,0 +1,18 @@
+{
+  "id": "bbb-project-triage",
+  "skills": [
+    "bbb-project-triage"
+  ],
+  "targets": [
+    "4.0.4",
+    "3.0.42"
+  ],
+  "setup": "A workspace contains core metadata for tag v4.0.4, a sibling client plugin declaring SDK 0.0.105, and a Moodle activity subtree. The deployment version is initially unspecified.",
+  "prompt": "Identify the projects, version evidence, and test entry points. Would the plugin be suitable if this targets a BigBlueButton 4.0.4 server?",
+  "checks": [
+    "Identify all three components and identify the core checkout tag.",
+    "Leave the deployed release unknown on the first pass.",
+    "Flag the plugin dependency for a 4.0.4 deployment and confirm the lockfile before changing it."
+  ],
+  "verification": "Run the detector on a temporary workspace. Use both known Moodle layouts."
+}

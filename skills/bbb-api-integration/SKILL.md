@@ -1,0 +1,12 @@
+---
+name: bbb-api-integration
+description: Builds and tests BigBlueButton server-to-server API integrations involving create, join, meeting status, end, request checksums, meeting callbacks, and recording callbacks.
+---
+
+# Integrate with the BigBlueButton API
+
+1. Identify the actual endpoint and release. The baselines are [4.0.4](https://github.com/bigbluebutton/bigbluebutton/tree/v4.0.4) and [3.0.42](https://github.com/bigbluebutton/bigbluebutton/tree/v3.0.42). Read the [4.0 API reference](https://docs.bigbluebutton.org/development/api/) or [3.0 API reference](https://docs.bigbluebutton.org/3.0/development/api/) and confirm sensitive details in tagged `bigbluebutton-web` and `bbb-common-web` source. For Scalelite, confirm the tenant endpoint, accepted checksum algorithms, and backend behavior against its own version.
+2. Send integration calls over HTTPS from the application backend. Serialize the parameters once, sign the call name followed by the exact encoded query and shared secret as documented for that endpoint, and send those same bytes with one checksum parameter. Choose an algorithm supported by the target configuration. Keep secrets in server-side configuration and redact sensitive request data.
+3. Handle transport errors and the XML `returncode` and `messageKey`. Use a distinct test meeting ID, verify create and role-appropriate join, check meeting status, and end the meeting. Verify that a browser follows the documented join redirect and retains the session cookies required by the target. Read the tagged endpoint contract before relying on retries or state transitions.
+4. Treat `meetingEndedURL`, the recording-ready `signed_parameters` JWT, and event delivery by [bbb-webhooks](https://github.com/bigbluebutton/bbb-webhooks) as separate contracts. Use an application-owned HTTPS callback destination that meets the server's URL policy. Authenticate the meeting-ended callback URL, validate the recording-ready token against the [tagged publisher](https://github.com/bigbluebutton/bigbluebutton/blob/v4.0.4/record-and-playback/core/scripts/post_publish/post_publish_recording_ready_callback.rb) or its 3.0 counterpart, and make handlers idempotent. A meeting can end before its recording is processed and published.
+5. Test exact encoding and XML errors with local fixtures. Exercise the meeting lifecycle and callback receiver with test credentials and synthetic users on a disposable deployment. For a recording-ready fixture, test acceptance of a valid signed payload and rejection of an invalid signature.

@@ -1,0 +1,18 @@
+{
+  "id": "bbb-client-plugin",
+  "skills": [
+    "bbb-client-plugin"
+  ],
+  "targets": [
+    "4.0.4",
+    "3.0.42"
+  ],
+  "setup": "Use the actions-bar sample from the SDK tag matching the disposable server. Host its manifest and bundle for a test meeting.",
+  "prompt": "Build the sample and verify its actions-bar UI in a meeting. How do you know it only ran for that meeting?",
+  "checks": [
+    "Select the SDK using the tagged server dependency and use the sample's actual build scripts.",
+    "Confirm the manifest is reachable by the server and the bundle by the browser.",
+    "Find the expected UI in the test meeting and verify it is absent in a control meeting."
+  ],
+  "verification": "Run the tagged sample build and a browser smoke test against each disposable baseline."
+}

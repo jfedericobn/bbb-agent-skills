@@ -1,0 +1,9 @@
+# Routes
+
+- **Core development** follows the [developer guide](https://docs.bigbluebutton.org/development/guide/) and the relevant tagged build or test scripts. Distinguish `bigbluebutton-web`, `bbb-apps-akka`, `bigbluebutton-html5`, and the browser tests in `bigbluebutton-tests/playwright`.
+- **Client plugin** uses `bbb-client-plugin` for the browser SDK, manifest, entry point, and meeting smoke test. Core client code and the standalone SDK have separate repositories and release evidence.
+- **External application** uses `bbb-api-integration` for lifecycle calls, checksums, and callbacks. Establish whether the endpoint belongs to BigBlueButton or [Scalelite](https://github.com/blindsidenetworks/scalelite) before interpreting credentials or API behavior.
+- **Recording** follows the [recording guide](https://docs.bigbluebutton.org/development/recording/) and the tagged `record-and-playback` tree. Check capture, processing, publication, playback, then application ingestion. A recording absent from Moodle can already be published in BigBlueButton. Use `bbb-api-integration` for callback behavior.
+- **Moodle activity** uses [Moodle Agent Skills](https://github.com/jfedericobn/moodle-agent-skills) for `mod_bigbluebuttonbn`, capabilities, data upgrades, PHP tests, and browser tests. Use the BigBlueButton skills for the remote API, plugin manifest, and recording publication or callback contract. For the same symptom, check both publication at the configured endpoint and persistence or permissions in the activity.
+- **Review** uses `bbb-code-review` for changed files and relevant security boundaries.
+- **Deployment** follows the version-matched [server administration guide](https://docs.bigbluebutton.org/administration/install/) and [bbb-install](https://github.com/bigbluebutton/bbb-install). A Scalelite endpoint, BigBlueButton node, and recording importer have separate configuration and release boundaries.
